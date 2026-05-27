@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --color-sand-50: #faf8f5;
+  --color-sand-100: #f5f0e8;
+  --color-sand-200: #e8dfd0;
+  --color-sand-300: #d4c4b0;
+  --color-sand-400: #b8a48c;
+
+  --color-gold-400: #c9a962;
+  --color-gold-500: #b8956b;
+  --color-gold-600: #9a7d4f;
+
+  --color-charcoal-800: #2c2a27;
+  --color-charcoal-900: #1a1917;
+
+  --color-olive-500: #6b7355;
+  --color-olive-600: #556b2f;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans text-charcoal-800 bg-sand-50 antialiased;
+  }
+
+  ::selection {
+    @apply bg-gold-400/30 text-charcoal-900;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .section-padding {
+    @apply px-5 sm:px-8 lg:px-16 xl:px-24 py-20 md:py-28;
+  }
+
+  .heading-display {
+    @apply font-serif text-charcoal-900 tracking-tight;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold-500 px-8 py-3.5 text-sm font-medium uppercase tracking-[0.15em] text-white transition-all duration-300 hover:bg-gold-600 hover:shadow-lg hover:shadow-gold-500/20 active:scale-[0.98];
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/60 bg-white/10 px-8 py-3.5 text-sm font-medium uppercase tracking-[0.15em] text-white backdrop-blur-sm transition-all duration-300 hover:border-white hover:bg-white/20 active:scale-[0.98];
+  }
+
+  .btn-outline-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-charcoal-800/20 bg-transparent px-8 py-3.5 text-sm font-medium uppercase tracking-[0.15em] text-charcoal-800 transition-all duration-300 hover:border-gold-500 hover:text-gold-600 active:scale-[0.98];
+  }
+
+  .card-luxury {
+    @apply overflow-hidden rounded-2xl bg-white shadow-[0_8px_40px_-12px_rgba(44,42,39,0.12)] transition-all duration-500 hover:shadow-[0_20px_60px_-15px_rgba(44,42,39,0.18)] hover:-translate-y-1;
+  }
+
+  .booking-input {
+    @apply w-full border-0 bg-transparent p-0 text-sm text-charcoal-800 outline-none focus:ring-0;
+  }
+
+  .hero-text-shadow {
+    text-shadow:
+      0 3px 10px rgba(0, 0, 0, 0.75),
+      0 0 25px rgba(0, 0, 0, 0.45);
+  }
+
+  .hero-outline-title {
+    color: #fffdfa;
+    -webkit-text-stroke: 1.1px rgba(0, 0, 0, 0.88);
+    paint-order: stroke fill;
+  }
+
+  .hero-outline-subtitle {
+    color: #fffefc;
+    -webkit-text-stroke: 0.45px rgba(0, 0, 0, 0.8);
+    paint-order: stroke fill;
+  }
+
+  .hero-outline-kicker {
+    color: #f8dfaa;
+    -webkit-text-stroke: 0.35px rgba(0, 0, 0, 0.85);
+    paint-order: stroke fill;
+  }
+
+  .hero-title {
+    letter-spacing: -2px;
+    line-height: 1;
+  }
+
+  .hero-subtitle {
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.94);
+  }
+}
