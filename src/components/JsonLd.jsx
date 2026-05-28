@@ -14,7 +14,7 @@ export default function JsonLd() {
       addressRegion: 'La Rioja',
       addressCountry: 'AR',
     },
-    telephone: siteConfig.contact.phone,
+    telephone: siteConfig.contact.phoneDisplay,
     email: siteConfig.contact.email,
     image: siteConfig.hero.backgroundImage,
     url: typeof window !== 'undefined' ? window.location.origin : '',

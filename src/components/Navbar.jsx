@@ -49,7 +49,7 @@ export default function Navbar() {
                   scrolled ? 'text-gold-600' : 'text-gold-400'
                 }`}
               >
-                Hotel Boutique
+                Hotel & Cabañas
               </span>
             </div>
           ) : (

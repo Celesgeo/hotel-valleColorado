@@ -1,6 +1,6 @@
-# Hotel Valle Colorado — Sitio web boutique
+# Hotel Valle Colorado — Sitio web
 
-Sitio web premium para **Hotel Valle Colorado**, Villa Unión, La Rioja, Argentina.  
+Sitio web para **Hotel Valle Colorado**, Villa Unión, La Rioja, Argentina.  
 React + Vite + Tailwind CSS + Framer Motion.
 
 ## Inicio rápido

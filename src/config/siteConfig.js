@@ -20,13 +20,18 @@ export const siteConfig = {
 
   // ─── CONTACTO ──────────────────────────────────────────────────────
   contact: {
-    whatsappNumber: '5493804263077',
+    // Principal: llamadas y WhatsApp
+    phone: '380 444-8511',
+    phoneDisplay: '+54 380 444-8511',
+    phoneHref: 'tel:+543804448511',
+    whatsappNumber: '543804448511',
+    // Secundario: solo WhatsApp
+    whatsappSecondaryNumber: '5493804263077',
+    whatsappSecondaryDisplay: '+54 9 380 4 26-3077',
     whatsappMessage:
       'Hola, me interesa reservar en Hotel Valle Colorado. ¿Tienen disponibilidad?',
-    phone: '+54 9 3804 26-3077',
-    phoneHref: 'tel:+5493804263077',
-    email: 'reservas@hotelvallecolorado.com.ar',
-    emailHref: 'mailto:reservas@hotelvallecolorado.com.ar',
+    email: 'vallecolorado_info@yahoo.com.ar',
+    emailHref: 'mailto:vallecolorado_info@yahoo.com.ar',
   },
 
   // ─── DIRECCIÓN ───────────────────────────────────────────────────────
@@ -99,7 +104,7 @@ export const siteConfig = {
     // Opcional: video de fondo (descomentar y usar en Hero.jsx)
     // backgroundVideo: '/videos/hero.mp4',
     title: 'Escapadas con encanto entre montañas y atardeceres',
-    subtitle: 'Cabañas y habitaciones en Villa Unión, La Rioja · 19 unidades con confort premium',
+    subtitle: 'Cabañas y habitaciones en Villa Unión, La Rioja · 19 unidades con todo el confort',
     ctaPrimary: 'Reservar Ahora',
     ctaSecondary: 'Ver Habitaciones',
   },
@@ -117,7 +122,7 @@ export const siteConfig = {
       {
         icon: 'bed',
         title: 'Confort',
-        description: 'Ambientes climatizados, amoblamiento premium y descanso absoluto.',
+        description: 'Ambientes climatizados, amoblamiento completo y descanso absoluto.',
       },
       {
         icon: 'leaf',
@@ -322,7 +327,7 @@ export const siteConfig = {
       },
       { icon: 'car', title: 'Estacionamiento', description: 'Acceso directo y seguro' },
       { icon: 'coffee', title: 'Desayuno', description: 'Productos regionales de calidad' },
-      { icon: 'shield', title: 'Atención personalizada', description: 'Servicio boutique las 24 hs' },
+      { icon: 'shield', title: 'Atención personalizada', description: 'Atención cordial y cercana' },
       { icon: 'wifi', title: 'Wi-Fi', description: 'Conexión en todas las áreas' },
     ],
   },
@@ -331,8 +336,9 @@ export const siteConfig = {
 }
 
 /** Genera URL de WhatsApp con mensaje codificado */
-export function getWhatsAppUrl(customMessage) {
+export function getWhatsAppUrl(customMessage, number) {
   const { whatsappNumber, whatsappMessage } = siteConfig.contact
   const msg = encodeURIComponent(customMessage || whatsappMessage)
-  return `https://wa.me/${whatsappNumber}?text=${msg}`
+  const target = number || whatsappNumber
+  return `https://wa.me/${target}?text=${msg}`
 }

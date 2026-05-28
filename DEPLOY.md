@@ -87,7 +87,9 @@ vercel --prod
 
 Revisá en `src/config/siteConfig.js`:
 
-- WhatsApp: `5493804263077`
+- Teléfono/WhatsApp principal: `380 444-8511`
+- WhatsApp secundario: `5493804263077`
+- Email: `vallecolorado_info@yahoo.com.ar`
 - Teléfono y email
 - Dirección y mapa
 - Redes sociales

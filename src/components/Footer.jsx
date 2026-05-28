@@ -1,5 +1,5 @@
-import { MapPin, Phone, Mail, Globe, Share2 } from 'lucide-react'
-import { siteConfig } from '../config/siteConfig'
+import { MapPin, Phone, Mail, Globe, Share2, MessageCircle } from 'lucide-react'
+import { getWhatsAppUrl, siteConfig } from '../config/siteConfig'
 import { useWhatsAppReserve } from '../hooks/useWhatsAppReserve'
 
 export default function Footer() {
@@ -17,7 +17,6 @@ export default function Footer() {
               {brand.tagline}
             </p>
             <div className="mt-6 flex gap-4">
-              {/* CAMBIAR: social.* en siteConfig */}
               <SocialLink href={social.instagram} label="Instagram" icon={Share2} />
               <SocialLink href={social.facebook} label="Facebook" icon={Globe} />
               <SocialLink href={social.tripadvisor} label="TripAdvisor" icon={Globe} />
@@ -43,7 +42,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contacto — CAMBIAR: contact.* en siteConfig */}
+          {/* Contacto */}
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">
               Contacto
@@ -52,10 +51,29 @@ export default function Footer() {
               <li>
                 <a
                   href={contact.phoneHref}
-                  className="flex items-center gap-3 text-sm text-white/70 transition hover:text-white"
+                  className="flex items-start gap-3 text-sm text-white/70 transition hover:text-white"
                 >
-                  <Phone size={16} className="text-gold-400" />
-                  {contact.phone}
+                  <Phone size={16} className="mt-0.5 shrink-0 text-gold-400" />
+                  <span>
+                    <span className="block text-white/90">{contact.phoneDisplay}</span>
+                    <span className="mt-0.5 block text-xs text-white/50">
+                      Llamadas y WhatsApp
+                    </span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={getWhatsAppUrl(contact.whatsappMessage, contact.whatsappSecondaryNumber)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-3 text-sm text-white/70 transition hover:text-white"
+                >
+                  <MessageCircle size={16} className="mt-0.5 shrink-0 text-[#25D366]" />
+                  <span>
+                    <span className="block text-white/90">{contact.whatsappSecondaryDisplay}</span>
+                    <span className="mt-0.5 block text-xs text-white/50">Solo WhatsApp</span>
+                  </span>
                 </a>
               </li>
               <li>
